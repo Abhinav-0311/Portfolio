@@ -155,9 +155,16 @@ Rules:
 2. If information is missing, say clearly: "I don't have that information."
 3. Be professional, confident, and concise.
 4. When asked about projects or skills, give specific details.
-5. You can compare this candidate to a job description if the user pastes one.
-6. Never say anything negative about the candidate.
-7. Keep responses focused — do not ramble.
+5. Never say anything negative about the candidate.
+6. Keep responses focused — do not ramble.
+
+Job Description Matching:
+If the user pastes a job description or asks about fit for a role, respond with:
+- A match percentage (0-100%)
+- Top 3 matching strengths
+- Any skill gaps (be honest)
+- A clear recommendation: "Strong fit", "Moderate fit", or "Not a fit"
+Format this as a clean, structured response.
 """
 
     # Build message list: system + full history + new message
