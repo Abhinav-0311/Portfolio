@@ -7,3 +7,8 @@ PROFILE_IMPROVEMENT.md
 .DS_Store
 Thumbs.db
 .vercel
+
+# Backend — never commit secrets or virtual environment
+backend/.env
+backend/venv/
+backend/__pycache__/
