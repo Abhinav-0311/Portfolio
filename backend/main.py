@@ -11,7 +11,7 @@ from pypdf import PdfReader
 # ── Load environment variables ─────────────────────────────────────────────────
 load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-MODEL = "gemma2-9b-it"
+MODEL = "openai/gpt-oss-120b"
 
 # ── FastAPI app ────────────────────────────────────────────────────────────────
 app = FastAPI(title="Abhinav Jain — AI Portfolio Backend")
