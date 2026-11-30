@@ -113,6 +113,7 @@ h2,
 h3,
 .brand,
 .hero-primary,
+.hero-secondary,
 .nav-resume,
 .modal-actions a,
 .modal-back {
@@ -603,6 +604,45 @@ img {
   box-shadow: 0 16px 34px rgba(17, 24, 39, 0.16);
 }
 
+/* CTA row — sits both buttons side by side */
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Secondary outlined button — "Chat with my AI" */
+.hero-secondary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--text);
+  padding: 0 26px;
+  font-weight: 800;
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.hero-secondary:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+:root[data-theme="dark"] .hero-secondary {
+  border-color: #f9fafb;
+  color: #f9fafb;
+}
+:root[data-theme="dark"] .hero-secondary:hover {
+  background: #f9fafb;
+  color: #050505;
+}
+
 :root[data-theme="dark"] .hero-avatar {
   border-color: #262626;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
@@ -627,9 +667,20 @@ img {
   margin-top: 18px;
 }
 
-.hero-actions a {
+.hero-actions a,
+.hero-link-btn {
   color: var(--muted);
   font-weight: 700;
+}
+
+.hero-link-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .proof-strip {
@@ -1218,6 +1269,76 @@ img {
   background: linear-gradient(135deg, #f5f5f5, #ffffff);
 }
 
+.preview-gamemind {
+  background: linear-gradient(135deg, #18181b, #3f3f46);
+  letter-spacing: 0.04em;
+}
+
+.preview-unreal {
+  background: linear-gradient(135deg, #1f2937, #111827);
+  letter-spacing: 0.04em;
+}
+
+.preview-more {
+  background: linear-gradient(135deg, #292524, #57534e);
+  letter-spacing: 0.04em;
+}
+
+:root[data-theme="dark"] .preview-gamemind,
+:root[data-theme="dark"] .preview-unreal,
+:root[data-theme="dark"] .preview-more {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.achievement-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+:root[data-theme="dark"] .achievement-card {
+  background: var(--card);
+  box-shadow: none;
+}
+
+.achievement-card h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.achievement-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.achievement-list strong {
+  color: var(--text);
+}
+
+.achievement-list a {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .project-type {
   margin: 0 0 2px;
   color: var(--soft);
@@ -1363,13 +1484,24 @@ img {
 
 .contact-email {
   display: inline-block;
-  margin-bottom: 28px;
+  margin-bottom: 10px;
   font-size: clamp(1.5rem, 4vw, 2.25rem);
   font-weight: 700;
 }
 
+.contact-phone {
+  margin: 0 0 26px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.contact-phone a:hover {
+  color: var(--text);
+}
+
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 18px;
   margin-bottom: 48px;
@@ -1629,7 +1761,8 @@ body.modal-open .contact-section {
     width: fit-content;
   }
 
-  .certificate-grid {
+  .certificate-grid,
+  .achievements-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1695,7 +1828,8 @@ body.modal-open .contact-section {
     gap: 8px;
   }
 
-  .hero-primary {
+  .hero-primary,
+  .hero-secondary {
     width: min(100%, 240px);
   }
 
@@ -1798,7 +1932,7 @@ body.modal-open .contact-section {
   animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 400ms both;
 }
 
-.hero .hero-primary {
+.hero .hero-cta-row {
   animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 460ms both;
 }
 
@@ -1829,12 +1963,14 @@ body.modal-open .contact-section {
 }
 
 /* ── Hero action links — slide-in underline on hover ── */
-.hero-actions a {
+.hero-actions a,
+.hero-link-btn {
   position: relative;
   transition: color 160ms ease;
 }
 
-.hero-actions a::after {
+.hero-actions a::after,
+.hero-link-btn::after {
   content: '';
   position: absolute;
   bottom: -3px;
@@ -1847,11 +1983,13 @@ body.modal-open .contact-section {
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-actions a:hover {
+.hero-actions a:hover,
+.hero-link-btn:hover {
   color: var(--text);
 }
 
-.hero-actions a:hover::after {
+.hero-actions a:hover::after,
+.hero-link-btn:hover::after {
   transform: scaleX(1);
 }
 
@@ -2127,13 +2265,14 @@ body.modal-open .contact-section {
   .hero h1,
   .hero .hero-text,
   .hero .hero-meta,
-  .hero .hero-primary,
+  .hero .hero-cta-row,
   .hero .hero-actions {
     animation: none;
   }
 
   .card-action::after,
   .hero-actions a::after,
+  .hero-link-btn::after,
   .footer-links a::after {
     transition: none;
   }

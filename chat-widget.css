@@ -184,16 +184,25 @@
 #ai-chat-send:hover    { background: #333; }
 #ai-chat-send:disabled { background: #ccc; cursor: not-allowed; }
 
-/* Dark mode support — auto-matches your portfolio's dark mode */
+/* Dark mode support — matches both system preference and site theme toggle */
+:root[data-theme="dark"] #ai-chat-window         { background: #1a1a1a; border-color: #333; }
+:root[data-theme="dark"] #ai-chat-messages       { background: #111; }
+:root[data-theme="dark"] .ai-msg.bot             { background: #222; color: #eee; border-color: #333; }
+:root[data-theme="dark"] #ai-chat-input-row      { background: #1a1a1a; border-color: #333; }
+:root[data-theme="dark"] #ai-chat-input          { background: #111; color: #eee; border-color: #333; }
+:root[data-theme="dark"] #ai-chat-input:focus    { border-color: #666; }
+:root[data-theme="dark"] #ai-chat-toggle         { background: #fff; color: #111; }
+:root[data-theme="dark"] #ai-chat-toggle:hover   { background: #eee; }
+
 @media (prefers-color-scheme: dark) {
-  #ai-chat-window         { background: #1a1a1a; border-color: #333; }
-  #ai-chat-messages       { background: #111; }
-  .ai-msg.bot             { background: #222; color: #eee; border-color: #333; }
-  #ai-chat-input-row      { background: #1a1a1a; border-color: #333; }
-  #ai-chat-input          { background: #111; color: #eee; border-color: #333; }
-  #ai-chat-input:focus    { border-color: #666; }
-  #ai-chat-toggle         { background: #fff; color: #111; }
-  #ai-chat-toggle:hover   { background: #eee; }
+  :root:not([data-theme="light"]) #ai-chat-window         { background: #1a1a1a; border-color: #333; }
+  :root:not([data-theme="light"]) #ai-chat-messages       { background: #111; }
+  :root:not([data-theme="light"]) .ai-msg.bot             { background: #222; color: #eee; border-color: #333; }
+  :root:not([data-theme="light"]) #ai-chat-input-row      { background: #1a1a1a; border-color: #333; }
+  :root:not([data-theme="light"]) #ai-chat-input          { background: #111; color: #eee; border-color: #333; }
+  :root:not([data-theme="light"]) #ai-chat-input:focus    { border-color: #666; }
+  :root:not([data-theme="light"]) #ai-chat-toggle         { background: #fff; color: #111; }
+  :root:not([data-theme="light"]) #ai-chat-toggle:hover   { background: #eee; }
 }
 
 /* Mobile responsive */

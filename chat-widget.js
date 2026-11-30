@@ -71,6 +71,24 @@
     window_.classList.remove("open");
   });
 
+  // ── Hero CTA button — "Chat with my AI" in the hero section ──────────────────
+  function bindHeroChatButton() {
+    const heroChatBtn = document.getElementById("hero-chat-btn");
+    if (heroChatBtn) {
+      heroChatBtn.addEventListener("click", () => {
+        window_.classList.add("open");
+        input.focus();
+        // Smooth scroll so the chat window is visible on mobile
+        window_.scrollIntoView({ behavior: "smooth", block: "end" });
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bindHeroChatButton);
+  } else {
+    bindHeroChatButton();
+  }
+
   // ── Send message when user presses Enter (Shift+Enter = new line) ─────────────
   input.addEventListener("keydown", (e) => {
     if (e.key === "Enter" && !e.shiftKey) {

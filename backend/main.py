@@ -38,11 +38,15 @@ class Resume(BaseModel):
     phone: str | None = None
     linkedin: str | None = None
     github: str | None = None
+    portfolio: str | None = None
+    leetcode: str | None = None
+    codeforces: str | None = None
     summary: str | None = None
     skills: list[str] = []
     experiences: list[Experience] = []
     education: list[str] = []
     projects: list[str] = []
+    open_source: list[str] = []
     certifications: list[str] = []
     achievements: list[str] = []
 
@@ -70,17 +74,29 @@ def read_pdf(path: Path) -> str:
         page.extract_text() for page in reader.pages if page.extract_text()
     )
 
+VERIFIED_PROFILES = {
+    "email": "abhinav.ajay03@gmail.com",
+    "phone": "+91 7753857915",
+    "linkedin": "https://www.linkedin.com/in/abhinav-jain-7b1208321/",
+    "github": "https://github.com/abhinav-0311",
+    "portfolio": "https://abhinav-0311.vercel.app/",
+    "leetcode": "https://leetcode.com/u/Abhinav-0311/",
+    "codeforces": "https://codeforces.com/profile/Abhinav_Jain03",
+    "latest_cgpa": "8.49 / 10 (VIT Bhopal, B.Tech CSE Gaming Technology, 2023-2027)",
+}
+
+
 def parse_resume(text: str) -> Resume:
     system_prompt = f"""
 You are an expert resume parser.
-Extract information from the combined resume text below (two resumes merged).
+Extract information from the combined resume text below (three role-tailored resumes merged: AI/ML, Game Development, and SDE/Full-Stack).
 Return ONLY valid JSON matching this schema exactly:
 {resume_schema}
 
 Rules:
 - Do not invent information.
 - If a value is missing, return null or an empty list.
-- Combine skills, projects, and experiences from both resumes intelligently.
+- Combine skills, projects, open-source contributions, achievements, and experiences from all three resumes intelligently without losing specifics (metrics, test counts, ratings, live links, GitHub repos).
 """
     response = client.chat.completions.create(
         model=MODEL,
@@ -92,9 +108,12 @@ Rules:
         temperature=0.1,
     )
     data = json.loads(response.choices[0].message.content)
+    for field, url in VERIFIED_PROFILES.items():
+        if not data.get(field):
+            data[field] = url
     return Resume(**data)
 
-# ── Startup: parse both PDFs once ─────────────────────────────────────────────
+# ── Startup: parse all resume PDFs once ────────────────────────────────────────
 @app.on_event("startup")
 def startup_event():
     global global_resume, startup_error
@@ -102,22 +121,23 @@ def startup_event():
 
     # Paths work both locally and on Render (PDFs sit next to main.py)
     base = Path(__file__).parent
-    ai_path   = base / "AI.pdf"
-    game_path = base / "Game.pdf"
+    resume_sources = [
+        ("AI / ML Resume", base / "AI.pdf"),
+        ("Game Development Resume", base / "Game.pdf"),
+        ("SDE / Full-Stack Resume", base / "SDE.pdf"),
+    ]
 
-    print(f"Looking for AI.pdf at:   {ai_path} — exists: {ai_path.exists()}")
-    print(f"Looking for Game.pdf at: {game_path} — exists: {game_path.exists()}")
+    sections = []
+    for label, path in resume_sources:
+        print(f"Looking for {path.name} at: {path} — exists: {path.exists()}")
+        content = read_pdf(path)
+        if content.strip():
+            sections.append(f"=== {label} ===\n{content}")
 
-    ai_text   = read_pdf(ai_path)
-    game_text = read_pdf(game_path)
-
-    combined = (
-        "=== AI / ML Resume ===\n" + ai_text +
-        "\n\n=== Game Development Resume ===\n" + game_text
-    )
+    combined = "\n\n".join(sections)
 
     if not combined.strip():
-        startup_error = "Both PDFs are empty or missing."
+        startup_error = "All resume PDFs are empty or missing."
         print(f"[ERROR] {startup_error}")
         return
 
@@ -149,6 +169,9 @@ You speak on their behalf to recruiters and HR professionals.
 
 Here is everything you know about them:
 {global_resume.model_dump_json(indent=2)}
+
+Verified contact, profile links & latest updates (these supersede older values in the PDFs if they differ):
+{json.dumps(VERIFIED_PROFILES, indent=2)}
 
 Rules:
 1. Answer ONLY using the information above. Never invent facts.
