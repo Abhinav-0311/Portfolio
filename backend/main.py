@@ -82,7 +82,7 @@ VERIFIED_PROFILES = {
     "portfolio": "https://abhinav-0311.vercel.app/",
     "leetcode": "https://leetcode.com/u/Abhinav-0311/",
     "codeforces": "https://codeforces.com/profile/Abhinav_Jain03",
-    "latest_cgpa": "8.49 / 10 (VIT Bhopal, B.Tech CSE Gaming Technology, 2023-2027)",
+    "latest_cgpa": "8.5 / 10 (VIT Bhopal, B.Tech CSE Gaming Technology, 2023-2027)",
 }
 
 
