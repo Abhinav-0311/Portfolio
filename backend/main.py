@@ -89,14 +89,14 @@ VERIFIED_PROFILES = {
 def parse_resume(text: str) -> Resume:
     system_prompt = f"""
 You are an expert resume parser.
-Extract information from the combined resume text below (three role-tailored resumes merged: AI/ML, Game Development, and SDE/Full-Stack).
+Extract information from the resume text below.
 Return ONLY valid JSON matching this schema exactly:
 {resume_schema}
 
 Rules:
 - Do not invent information.
 - If a value is missing, return null or an empty list.
-- Combine skills, projects, open-source contributions, achievements, and experiences from all three resumes intelligently without losing specifics (metrics, test counts, ratings, live links, GitHub repos).
+- Preserve specific metrics, test counts, ratings, live links, and GitHub repos.
 """
     response = client.chat.completions.create(
         model=MODEL,
@@ -113,35 +113,25 @@ Rules:
             data[field] = url
     return Resume(**data)
 
-# ── Startup: parse all resume PDFs once ────────────────────────────────────────
+# ── Startup: parse resume PDF once ────────────────────────────────────────────
 @app.on_event("startup")
 def startup_event():
     global global_resume, startup_error
-    print("Starting up — reading resumes...")
+    print("Starting up — reading resume...")
 
-    # Paths work both locally and on Render (PDFs sit next to main.py)
+    # Works both locally and on Render (PDF sits next to main.py)
     base = Path(__file__).parent
-    resume_sources = [
-        ("AI / ML Resume", base / "AI.pdf"),
-        ("Game Development Resume", base / "Game.pdf"),
-        ("SDE / Full-Stack Resume", base / "SDE.pdf"),
-    ]
+    resume_path = base / "Abhinav_Jain_Resume.pdf"
+    print(f"Looking for {resume_path.name} at: {resume_path} — exists: {resume_path.exists()}")
 
-    sections = []
-    for label, path in resume_sources:
-        print(f"Looking for {path.name} at: {path} — exists: {path.exists()}")
-        content = read_pdf(path)
-        if content.strip():
-            sections.append(f"=== {label} ===\n{content}")
-
-    combined = "\n\n".join(sections)
+    combined = read_pdf(resume_path)
 
     if not combined.strip():
-        startup_error = "All resume PDFs are empty or missing."
+        startup_error = "Resume PDF is empty or missing."
         print(f"[ERROR] {startup_error}")
         return
 
-    print("Parsing resumes with Groq LLM...")
+    print("Parsing resume with Groq LLM...")
     try:
         global_resume = parse_resume(combined)
         print(f"[OK] Resume loaded for: {global_resume.name}")
