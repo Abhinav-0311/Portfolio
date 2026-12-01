@@ -1270,8 +1270,9 @@ img {
 }
 
 .preview-gamemind {
-  background: linear-gradient(135deg, #18181b, #3f3f46);
-  letter-spacing: 0.04em;
+  background: #191a23;
+  border-color: rgba(25, 26, 35, 0.2);
+  padding: 5px;
 }
 
 .preview-unreal {
@@ -1284,7 +1285,11 @@ img {
   letter-spacing: 0.04em;
 }
 
-:root[data-theme="dark"] .preview-gamemind,
+:root[data-theme="dark"] .preview-gamemind {
+  background: #191a23;
+  border-color: rgba(244, 245, 240, 0.14);
+}
+
 :root[data-theme="dark"] .preview-unreal,
 :root[data-theme="dark"] .preview-more {
   border: 1px solid rgba(255, 255, 255, 0.1);
