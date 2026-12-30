@@ -63,7 +63,8 @@
     <div class="cursor-ring" aria-hidden="true"></div>
     <header class="site-header">
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
         <a href="#work">Work</a>
         <a href="#open-source">Open Source</a>
         <a href="#achievements">Achievements</a>
@@ -153,48 +154,117 @@
         </article>
       </section>
 
-      <section class="section-block about-block reveal" id="about">
-        <div class="section-shell about-grid">
-          <div class="about-story">
-            <h2>About</h2>
-            <div class="body-copy">
-              <p>
-                I am a final-year B.Tech CSE (Gaming Technology) student at VIT Bhopal
-                (CGPA 8.5 / 10) with strong C++ and DSA fundamentals and hands-on
-                experience across backend engineering, agentic AI products, and game development.
-              </p>
-              <p>
-                I completed a 6-month Unity Developer internship at DeepSim, shipped
-                evaluated AI and full-stack products like GameMind, Vibe, and Janadesh,
-                and built Unity and Unreal Engine 5 experiences including On the Seventh, Enora, Mitigate, and Anomaly.
-              </p>
-              <p>
-                I contribute to open-source repositories including JoltPhysics, google/benchmark,
-                google/adk-python (landed upstream), Unity-MCP, and UnityDataTools, compete on
-                Codeforces and LeetCode, and finished as a Flipkart GRiD 2026 National Semi-Finalist.
-              </p>
-            </div>
+      <section class="section-block reveal" id="skills">
+        <div class="section-shell skills-section">
+          <h2>Skills</h2>
+          <div class="skills-groups" aria-label="Skill groups">
+            <article class="skill-group reveal" data-tone="ai">
+              <p class="skill-group-label">LLMs, RAG &amp; Applied AI</p>
+              <h3>Designing evaluated agentic workflows and retrieval pipelines.</h3>
+              <div class="skill-detail-grid">
+                <div>
+                  <span>Core</span>
+                  <strong>LangGraph, LangChain, Structured Outputs, LLM Evaluation</strong>
+                </div>
+                <div>
+                  <span>Output</span>
+                  <strong>RAG (ChromaDB), PyTorch, Scikit-learn, Document Ingestion</strong>
+                </div>
+              </div>
+              <div class="skill-chip-row">
+                <span>LangGraph</span>
+                <span>RAG &amp; ChromaDB</span>
+                <span>LLM APIs</span>
+                <span>PyTorch</span>
+                <span>Scikit-learn</span>
+                <span>LLM Eval</span>
+              </div>
+              <p class="skill-note">Shipped in GameMind (97 tests) and CelebrAI.</p>
+            </article>
+            <article class="skill-group reveal" data-tone="systems">
+              <p class="skill-group-label">Full-Stack, Backend &amp; Core CS</p>
+              <h3>Building tested APIs, databases, and scalable web applications.</h3>
+              <div class="skill-detail-grid">
+                <div>
+                  <span>Core</span>
+                  <strong>C++ (Primary), Python, TypeScript, DSA, OS, DBMS, System Design</strong>
+                </div>
+                <div>
+                  <span>Output</span>
+                  <strong>FastAPI, Node.js/Express, Next.js/React, PostgreSQL, Docker, AWS</strong>
+                </div>
+              </div>
+              <div class="skill-chip-row">
+                <span>C++ / DSA</span>
+                <span>FastAPI</span>
+                <span>Next.js &amp; React</span>
+                <span>PostgreSQL</span>
+                <span>Docker</span>
+                <span>AWS</span>
+              </div>
+              <p class="skill-note">Applied in Vibe, Janadesh, GameMind, and Codeforces (1447).</p>
+            </article>
+            <article class="skill-group reveal" data-tone="game">
+              <p class="skill-group-label">Game Development &amp; 3D</p>
+              <h3>Crafting gameplay mechanics, enemy AI, and cross-platform builds.</h3>
+              <div class="skill-detail-grid">
+                <div>
+                  <span>Core</span>
+                  <strong>Unity (C#), Unreal Engine 5 (C++, Blueprints), Gameplay AI</strong>
+                </div>
+                <div>
+                  <span>Output</span>
+                  <strong>Behavior Trees, Niagara VFX, Blender 3D, Android &amp; WebGL</strong>
+                </div>
+              </div>
+              <div class="skill-chip-row">
+                <span>Unity (C#)</span>
+                <span>Unreal Engine 5</span>
+                <span>C++ / Blueprints</span>
+                <span>Behavior Trees</span>
+                <span>Blender 3D</span>
+                <span>Android &amp; WebGL</span>
+              </div>
+              <p class="skill-note">Used at DeepSim internship, On the Seventh, Enora, Mitigate, and Anomaly.</p>
+            </article>
           </div>
-          <aside class="about-panel" aria-label="Profile highlights">
-            <div class="about-panel-card">
-              <p class="panel-label">Current focus</p>
-              <p>Backend &amp; full-stack systems, evaluated LangGraph/RAG pipelines, and UE5/Unity games.</p>
+        <div class="contrib-card" id="github-calendar" data-snapshot="./assets/data/github-contributions.json">
+          <div class="contrib-fallback">
+            <p>Loading GitHub contribution calendar…</p>
+            <a class="contrib-link" href="https://github.com/Abhinav-0311" target="_blank" rel="noreferrer">View on GitHub</a>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section class="section-block reveal" id="experience">
+        <div class="section-shell">
+          <h2>Experience</h2>
+          <article class="experience-card reveal" data-modal="experience" tabindex="0" role="button">
+            <div class="experience-company">
+              <img class="company-logo" src="assets/deepsim-logo.png" alt="DeepSim" loading="lazy">
             </div>
-            <div class="about-panel-card">
-              <p class="panel-label">Experience</p>
-              <p>Unity Developer Intern at DeepSim (Jul – Dec 2025) — Auth &amp; event bus APIs, Android builds.</p>
+            <div class="experience-body">
+              <h3>Unity Developer Intern</h3>
+              <p class="experience-line">DeepSim · Remote Internship</p>
+              <p class="experience-line">Jul 2025 – Dec 2025 · 6 mos</p>
+              <div class="compact-facts" aria-label="Experience facts">
+                <span>Unity &amp; C#</span>
+                <span>Firebase &amp; Event Bus API</span>
+                <span>Android &amp; WebGL</span>
+                <span>Blender 3D</span>
+                <span>Git PRs &amp; Reviews</span>
+              </div>
+              <p>
+                Integrated login/logout authentication and an event bus API as separate API-based
+                services using Firebase and Unity SDKs, shipped mobile-optimized Android and web
+                builds each sprint, modeled 3D assets in Blender, and collaborated via Git branches,
+                pull requests, and code reviews.
+              </p>
+              <p class="experience-skill-line">Unity, C#, Firebase, API Integration, Android Optimization, Blender</p>
+              <span class="card-action">Open experience details</span>
             </div>
-            <div class="about-panel-card">
-              <p class="panel-label">Education &amp; Rank</p>
-              <p>B.Tech CSE at VIT Bhopal · CGPA 8.5 / 10 · Codeforces Specialist (1447).</p>
-            </div>
-            <div class="quick-bits" aria-label="Quick profile details">
-              <button type="button" data-modal="focus">Focus</button>
-              <button type="button" data-modal="experience">Experience</button>
-              <button type="button" data-modal="education">Education</button>
-              <button type="button" data-modal="certificates">Certificates</button>
-            </div>
-          </aside>
+          </article>
         </div>
       </section>
 
@@ -346,114 +416,6 @@
         </div>
       </section>
 
-      <section class="section-block reveal" id="skills">
-        <div class="section-shell skills-section">
-          <h2>Skills</h2>
-          <div class="skills-groups" aria-label="Skill groups">
-            <article class="skill-group reveal" data-tone="ai">
-              <p class="skill-group-label">LLMs, RAG &amp; Applied AI</p>
-              <h3>Designing evaluated agentic workflows and retrieval pipelines.</h3>
-              <div class="skill-detail-grid">
-                <div>
-                  <span>Core</span>
-                  <strong>LangGraph, LangChain, Structured Outputs, LLM Evaluation</strong>
-                </div>
-                <div>
-                  <span>Output</span>
-                  <strong>RAG (ChromaDB), PyTorch, Scikit-learn, Document Ingestion</strong>
-                </div>
-              </div>
-              <div class="skill-chip-row">
-                <span>LangGraph</span>
-                <span>RAG &amp; ChromaDB</span>
-                <span>LLM APIs</span>
-                <span>PyTorch</span>
-                <span>Scikit-learn</span>
-                <span>LLM Eval</span>
-              </div>
-              <p class="skill-note">Shipped in GameMind (97 tests) and CelebrAI.</p>
-            </article>
-            <article class="skill-group reveal" data-tone="systems">
-              <p class="skill-group-label">Full-Stack, Backend &amp; Core CS</p>
-              <h3>Building tested APIs, databases, and scalable web applications.</h3>
-              <div class="skill-detail-grid">
-                <div>
-                  <span>Core</span>
-                  <strong>C++ (Primary), Python, TypeScript, DSA, OS, DBMS, System Design</strong>
-                </div>
-                <div>
-                  <span>Output</span>
-                  <strong>FastAPI, Node.js/Express, Next.js/React, PostgreSQL, Docker, AWS</strong>
-                </div>
-              </div>
-              <div class="skill-chip-row">
-                <span>C++ / DSA</span>
-                <span>FastAPI</span>
-                <span>Next.js &amp; React</span>
-                <span>PostgreSQL</span>
-                <span>Docker</span>
-                <span>AWS</span>
-              </div>
-              <p class="skill-note">Applied in Vibe, Janadesh, GameMind, and Codeforces (1447).</p>
-            </article>
-            <article class="skill-group reveal" data-tone="game">
-              <p class="skill-group-label">Game Development &amp; 3D</p>
-              <h3>Crafting gameplay mechanics, enemy AI, and cross-platform builds.</h3>
-              <div class="skill-detail-grid">
-                <div>
-                  <span>Core</span>
-                  <strong>Unity (C#), Unreal Engine 5 (C++, Blueprints), Gameplay AI</strong>
-                </div>
-                <div>
-                  <span>Output</span>
-                  <strong>Behavior Trees, Niagara VFX, Blender 3D, Android &amp; WebGL</strong>
-                </div>
-              </div>
-              <div class="skill-chip-row">
-                <span>Unity (C#)</span>
-                <span>Unreal Engine 5</span>
-                <span>C++ / Blueprints</span>
-                <span>Behavior Trees</span>
-                <span>Blender 3D</span>
-                <span>Android &amp; WebGL</span>
-              </div>
-              <p class="skill-note">Used at DeepSim internship, On the Seventh, Enora, Mitigate, and Anomaly.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block reveal" id="experience">
-        <div class="section-shell">
-          <h2>Experience</h2>
-          <article class="experience-card reveal" data-modal="experience" tabindex="0" role="button">
-            <div class="experience-company">
-              <img class="company-logo" src="assets/deepsim-logo.png" alt="DeepSim" loading="lazy">
-            </div>
-            <div class="experience-body">
-              <h3>Unity Developer Intern</h3>
-              <p class="experience-line">DeepSim · Remote Internship</p>
-              <p class="experience-line">Jul 2025 – Dec 2025 · 6 mos</p>
-              <div class="compact-facts" aria-label="Experience facts">
-                <span>Unity &amp; C#</span>
-                <span>Firebase &amp; Event Bus API</span>
-                <span>Android &amp; WebGL</span>
-                <span>Blender 3D</span>
-                <span>Git PRs &amp; Reviews</span>
-              </div>
-              <p>
-                Integrated login/logout authentication and an event bus API as separate API-based
-                services using Firebase and Unity SDKs, shipped mobile-optimized Android and web
-                builds each sprint, modeled 3D assets in Blender, and collaborated via Git branches,
-                pull requests, and code reviews.
-              </p>
-              <p class="experience-skill-line">Unity, C#, Firebase, API Integration, Android Optimization, Blender</p>
-              <span class="card-action">Open experience details</span>
-            </div>
-          </article>
-        </div>
-      </section>
-
       <section class="section-shell oss-section reveal" id="open-source">
         <h2>Open Source</h2>
         <div class="oss-list" role="list" aria-label="Featured open-source contributions">
@@ -528,12 +490,6 @@
           <a class="oss-all-link" href="https://github.com/search?q=author%3AAbhinav-0311+type%3Apr&amp;type=pullrequests" target="_blank" rel="noreferrer">View all contributions on GitHub →</a>
         </div>
 
-        <div class="contrib-card" id="github-calendar" data-snapshot="./assets/data/github-contributions.json">
-          <div class="contrib-fallback">
-            <p>Loading GitHub contribution calendar…</p>
-            <a class="contrib-link" href="https://github.com/Abhinav-0311" target="_blank" rel="noreferrer">View on GitHub</a>
-          </div>
-        </div>
       </section>
 
       <div class="doom-modal-overlay" id="doom-modal" role="dialog" aria-modal="true" aria-labelledby="doom-modal-title" hidden>
