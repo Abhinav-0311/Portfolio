@@ -352,134 +352,10 @@ img {
   justify-items: center;
 }
 
-.terminal-toggle {
-  display: inline-flex;
-  min-height: 36px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--text);
-  cursor: pointer;
-  padding: 0 14px;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: none;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
-}
-
-.terminal-toggle:hover,
-.terminal-toggle:focus-visible {
-  border-color: var(--text);
-  outline: 0;
-}
-
-.terminal-toggle[aria-pressed="true"] {
-  background: var(--text);
-  color: var(--bg);
-}
-
 .hero-view {
   grid-area: stage;
   display: grid;
   justify-items: center;
-  transition: opacity 260ms ease, transform 260ms ease, visibility 260ms ease;
-}
-
-.hero-view-normal {
-  opacity: 1;
-  transform: translateY(0);
-  visibility: visible;
-}
-
-.hero-view-terminal {
-  width: min(100%, 760px);
-  opacity: 0;
-  transform: translateY(14px);
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.hero.is-terminal .hero-view-normal {
-  opacity: 0;
-  transform: translateY(-14px);
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.hero.is-terminal .hero-view-terminal {
-  opacity: 1;
-  transform: translateY(0);
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.terminal-panel {
-  width: min(100%, 760px);
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  background: #101010;
-  color: #f9fafb;
-  box-shadow: 0 28px 80px rgba(17, 24, 39, 0.18);
-  text-align: left;
-}
-
-.terminal-bar {
-  display: flex;
-  gap: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  padding: 16px 18px;
-}
-
-.terminal-bar span {
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  background: #f87171;
-}
-
-.terminal-bar span:nth-child(2) {
-  background: #fbbf24;
-}
-
-.terminal-bar span:nth-child(3) {
-  background: #34d399;
-}
-
-.terminal-panel pre {
-  margin: 0;
-  overflow-x: auto;
-  padding: clamp(22px, 4vw, 36px);
-  white-space: pre-wrap;
-}
-
-.terminal-panel code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  font-size: clamp(0.92rem, 2vw, 1.05rem);
-  line-height: 1.75;
-}
-
-.terminal-command {
-  color: #a7f3d0;
-}
-
-:root[data-theme="dark"] .terminal-toggle {
-  background: var(--card);
-  color: var(--text);
-}
-
-:root[data-theme="dark"] .terminal-toggle[aria-pressed="true"] {
-  background: #f9fafb;
-  color: #050505;
-}
-
-:root[data-theme="dark"] .terminal-panel {
-  border-color: #2a2a2a;
-  box-shadow: none;
 }
 
 .hero-symbols {
@@ -1211,6 +1087,10 @@ img {
   outline-color: var(--border);
 }
 
+.project-card-no-icon {
+  grid-template-columns: 1fr;
+}
+
 .project-preview {
   display: grid;
   width: 70px;
@@ -1275,24 +1155,9 @@ img {
   padding: 5px;
 }
 
-.preview-unreal {
-  background: linear-gradient(135deg, #1f2937, #111827);
-  letter-spacing: 0.04em;
-}
-
-.preview-more {
-  background: linear-gradient(135deg, #292524, #57534e);
-  letter-spacing: 0.04em;
-}
-
 :root[data-theme="dark"] .preview-gamemind {
   background: #191a23;
   border-color: rgba(244, 245, 240, 0.14);
-}
-
-:root[data-theme="dark"] .preview-unreal,
-:root[data-theme="dark"] .preview-more {
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .achievements-grid {
@@ -1567,8 +1432,7 @@ body.modal-open .contact-section {
     animation: none;
   }
 
-  .hero-view,
-  .terminal-toggle {
+  .hero-view {
     transition: none;
   }
 }
@@ -2174,12 +2038,6 @@ body.modal-open .contact-section {
   transition-duration: 60ms !important;
 }
 
-/* ── Terminal toggle — press state ── */
-.terminal-toggle:active {
-  transform: translateY(1px);
-  transition-duration: 60ms;
-}
-
 /* ── Modal action buttons — press state ── */
 .modal-actions a:active,
 .modal-actions button:active,
@@ -2327,6 +2185,23 @@ body.modal-open .contact-section {
   gap: 8px;
 }
 
+.hero-game-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.doom-top-toggle {
+  gap: 8px;
+  font-family: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.doom-top-toggle:hover,
+.doom-top-toggle:focus-visible {
+  border-color: #ef4444;
+}
+
 .snake-toggle {
   display: inline-flex;
   min-height: 36px;
@@ -2371,6 +2246,10 @@ body.modal-open .contact-section {
   color: #050505;
 }
 
+.snake-score-hud[hidden] {
+  display: none;
+}
+
 .snake-score-hud {
   display: flex;
   align-items: center;
@@ -2397,10 +2276,772 @@ body.modal-open .contact-section {
   font-weight: 500;
 }
 
-/* Hide snake on mobile */
+/* Hide snake on mobile, keep DOOM button accessible */
 @media (max-width: 767px) {
-  .snake-controls,
+  .snake-toggle:not(.doom-top-toggle),
+  .snake-score-hud,
   .snake-canvas {
     display: none !important;
+  }
+
+  .snake-controls {
+    position: relative;
+    top: auto;
+    left: auto;
+    align-items: center;
+    margin: 0 auto 14px;
+    width: fit-content;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   OPEN SOURCE, GITHUB CALENDAR, WORK LINKS, PLAY & DOOM SHELL
+   ═══════════════════════════════════════════════════════════ */
+
+/* Hero & mobile readability polish */
+.hero-copy {
+  padding-inline: 16px;
+}
+
+.site-header {
+  width: min(100% - 32px, 1020px);
+}
+
+.nav-links a,
+.nav-resume {
+  white-space: nowrap;
+}
+
+.preview-seventh {
+  background: #141418;
+  padding: 0;
+  overflow: hidden;
+}
+
+.preview-seventh img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 13px;
+}
+
+:root[data-theme="dark"] .preview-seventh {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Direct project links alongside modal trigger */
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 18px;
+}
+
+.card-links .card-action {
+  margin-top: 0;
+}
+
+.card-link-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.card-link-pill:hover,
+.card-link-pill:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--text);
+  outline: none;
+}
+
+.card-link-pill.primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+:root[data-theme="dark"] .card-link-pill.primary {
+  background: #f9fafb;
+  color: #050505;
+  border-color: #f9fafb;
+}
+
+/* ── Open Source Section ── */
+.oss-section {
+  padding: 96px 0;
+}
+
+.oss-list {
+  display: grid;
+  gap: 12px;
+}
+
+.oss-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.05);
+  padding: 20px 24px;
+}
+
+:root[data-theme="dark"] .oss-row {
+  box-shadow: none;
+}
+
+.oss-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.oss-repo {
+  font-family: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.oss-repo:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.oss-main p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.oss-main code {
+  font-size: 0.92em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+
+.oss-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.oss-status.is-merged {
+  background: rgba(22, 163, 74, 0.12);
+  color: #15803d;
+  border: 1px solid rgba(22, 163, 74, 0.25);
+}
+
+.oss-status.is-upstream {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+  border: 1px solid rgba(37, 99, 235, 0.24);
+}
+
+:root[data-theme="dark"] .oss-status.is-merged {
+  background: rgba(34, 197, 94, 0.14);
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+:root[data-theme="dark"] .oss-status.is-upstream {
+  background: rgba(96, 165, 250, 0.14);
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.oss-links-col {
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+}
+
+.oss-action {
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid transparent;
+}
+
+.oss-action:hover,
+.oss-action:focus-visible {
+  border-bottom-color: currentColor;
+  outline: none;
+}
+
+.oss-action.subtle {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.oss-open-block {
+  margin-top: 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.oss-sublabel {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+
+.oss-open-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oss-open-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.oss-open-list a span {
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.oss-open-list a:hover {
+  border-color: var(--text);
+}
+
+.oss-all-link {
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+
+/* ── GitHub Contribution Calendar ── */
+.contrib-card {
+  margin-top: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.05);
+  padding: 22px;
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .contrib-card {
+  box-shadow: none;
+}
+
+.contrib-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.contrib-header strong {
+  color: var(--text);
+}
+
+.contrib-updated {
+  color: var(--soft);
+  font-size: 13px;
+}
+
+.contrib-link {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid currentColor;
+}
+
+.contrib-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.contrib-inner {
+  display: grid;
+  grid-template-columns: 32px max-content;
+  gap: 8px;
+  width: max-content;
+}
+
+.contrib-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  gap: 3px;
+  margin-top: 20px;
+  font-size: 10px;
+  color: var(--soft);
+  line-height: 12px;
+}
+
+.contrib-matrix {
+  display: grid;
+  gap: 6px;
+}
+
+.contrib-months {
+  display: grid;
+  gap: 3px;
+  font-size: 10.5px;
+  color: var(--soft);
+  line-height: 14px;
+}
+
+.contrib-grid {
+  display: grid;
+  gap: 3px;
+}
+
+.contrib-week {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  gap: 3px;
+}
+
+.contrib-cell {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid rgba(28, 25, 23, 0.06);
+  border-radius: 3px;
+  background: #ece8e1;
+  cursor: pointer;
+}
+
+.contrib-cell.level-1 { background: #d6e4c8; }
+.contrib-cell.level-2 { background: #9cc986; }
+.contrib-cell.level-3 { background: #5da657; }
+.contrib-cell.level-4 { background: #2f7036; }
+
+:root[data-theme="dark"] .contrib-cell {
+  border-color: rgba(255, 255, 255, 0.06);
+  background: #1b1b1e;
+}
+:root[data-theme="dark"] .contrib-cell.level-1 { background: #1e4228; }
+:root[data-theme="dark"] .contrib-cell.level-2 { background: #296237; }
+:root[data-theme="dark"] .contrib-cell.level-3 { background: #36884a; }
+:root[data-theme="dark"] .contrib-cell.level-4 { background: #52c06b; }
+
+.contrib-cell:focus-visible,
+.contrib-cell.is-active {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.contrib-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.contrib-status {
+  margin: 0;
+  min-height: 20px;
+}
+
+.contrib-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--soft);
+}
+
+.contrib-legend .contrib-cell {
+  cursor: default;
+}
+
+.contrib-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.contrib-fallback p {
+  margin: 0;
+}
+
+/* ── Play Section & DOOM Preview Shell ── */
+.play-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.play-card {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+:root[data-theme="dark"] .play-card {
+  background: var(--card);
+  box-shadow: none;
+}
+
+.play-card h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.play-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* Creative "But can it run DOOM?" CTA button */
+.doom-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1.5px solid var(--text);
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  cursor: pointer;
+  font-family: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 10px 24px rgba(28, 25, 23, 0.14);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.doom-cta-btn:hover,
+.doom-cta-btn:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(28, 25, 23, 0.22);
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
+.doom-cta-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.25);
+}
+
+:root[data-theme="dark"] .doom-cta-btn {
+  background: #f9fafb;
+  color: #050505;
+  border-color: #f9fafb;
+  box-shadow: none;
+}
+
+body.doom-modal-open {
+  overflow: hidden;
+}
+
+/* Retro-style DOOM modal */
+.doom-modal-overlay[hidden] {
+  display: none;
+}
+
+.doom-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: stretch;
+  padding: 0;
+  background: #09090b;
+}
+
+.doom-modal-frame {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #09090b;
+  color: #f4f4f5;
+}
+
+.doom-modal-frame:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  border-radius: 0;
+  border: 0;
+}
+
+.doom-modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #18181b;
+  border-bottom: 1px solid #27272a;
+}
+
+.doom-modal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.doom-led {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.75);
+}
+
+.doom-modal-title-wrap h3 {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14.5px;
+  letter-spacing: 0.02em;
+  color: #fafafa;
+}
+
+.doom-modal-title-wrap span {
+  display: block;
+  font-size: 11.5px;
+  color: #a1a1aa;
+  margin-top: 2px;
+}
+
+.doom-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doom-bar-btn {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  background: #27272a;
+  color: #fafafa;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.doom-bar-btn:hover,
+.doom-bar-btn:focus-visible {
+  background: #3f3f46;
+  border-color: #a1a1aa;
+  outline: none;
+}
+
+.doom-bar-exit {
+  background: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+.doom-bar-exit:hover,
+.doom-bar-exit:focus-visible {
+  background: #b91c1c;
+}
+
+.doom-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  background: #000000;
+  overflow: hidden;
+}
+
+.doom-modal-frame:fullscreen .doom-viewport {
+  aspect-ratio: auto;
+  max-height: none;
+  height: 100%;
+}
+
+.doom-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #000;
+}
+
+.doom-loading[hidden] {
+  display: none;
+}
+
+.doom-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  background: #09090b;
+  color: #d4d4d8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.doom-loading strong {
+  color: #a6ef4e;
+  font-size: 15px;
+}
+
+.doom-loading p {
+  margin: 0;
+  font-size: 13px;
+  color: #a1a1aa;
+}
+
+.doom-modal-footer {
+  display: grid;
+  gap: 8px;
+  padding: 12px 18px;
+  background: #18181b;
+  border-top: 1px solid #27272a;
+}
+
+.doom-controls-hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #d4d4d8;
+}
+
+.doom-credits {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #a1a1aa;
+}
+
+.doom-credits a {
+  color: #fafafa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.doom-credits code {
+  color: #e4e4e7;
+}
+
+@media (max-width: 620px) {
+  .doom-viewport {
+    aspect-ratio: auto;
+    min-height: 52vh;
+    max-height: 62vh;
+  }
+
+  .doom-modal-header {
+    padding: 10px 12px;
+  }
+
+  .doom-modal-footer {
+    padding: 10px 12px;
+  }
+}
+
+.achievements-single {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+}
+
+@media (max-width: 900px) {
+  .play-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .oss-row {
+    grid-template-columns: 1fr;
+  }
+
+  .oss-links-col {
+    justify-items: start;
+    grid-auto-flow: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .experience-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    padding: 6px 10px;
   }
 }

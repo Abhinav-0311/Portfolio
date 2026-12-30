@@ -1,0 +1,80 @@
+name: Update GitHub Contributions Snapshot
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-contributions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch contribution calendar from GitHub GraphQL
+        env:
+          GH_TOKEN: ${{ secrets.CONTRIB_GRAPHQL_TOKEN || github.token }}
+        run: |
+          mkdir -p assets/data
+          TARGET="assets/data/github-contributions.json"
+          TMP="$(mktemp)"
+
+          if gh api graphql \
+            -f query='query($login:String!) { user(login:$login) { contributionsCollection { contributionCalendar { totalContributions weeks { contributionDays { contributionCount date weekday } } } } } }' \
+            -f login='Abhinav-0311' > "$TMP" 2>/dev/null; then
+            python3 - "$TMP" "$TARGET" <<'PY'
+          import json, sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          src = Path(sys.argv[1])
+          dst = Path(sys.argv[2])
+          payload = json.loads(src.read_text(encoding="utf-8"))
+          cal = payload.get("data", {}).get("user", {}).get("contributionsCollection", {}).get("contributionCalendar")
+          if not cal or not cal.get("weeks"):
+              print("Empty or invalid GraphQL payload; keeping existing snapshot.")
+              sys.exit(0)
+
+          sanitized = {
+              "username": "Abhinav-0311",
+              "profileUrl": "https://github.com/Abhinav-0311",
+              "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+              "source": "GitHub GraphQL user.contributionsCollection.contributionCalendar",
+              "totalContributions": int(cal["totalContributions"]),
+              "weeks": [
+                  {
+                      "days": [
+                          {
+                              "date": d["date"],
+                              "count": int(d["contributionCount"]),
+                              "weekday": int(d["weekday"]),
+                          }
+                          for d in w["contributionDays"]
+                      ]
+                  }
+                  for w in cal["weeks"]
+              ],
+          }
+          dst.write_text(json.dumps(sanitized, indent=2) + "\n", encoding="utf-8")
+          print(f"Updated {dst} with {sanitized['totalContributions']} contributions.")
+          PY
+          else
+            echo "GraphQL fetch failed; preserving last successful snapshot."
+          fi
+          rm -f "$TMP"
+
+      - name: Commit snapshot if changed
+        run: |
+          if git diff --quiet assets/data/github-contributions.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/github-contributions.json
+          git commit -m "chore: update GitHub contributions snapshot"
+          git push

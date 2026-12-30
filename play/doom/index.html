@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>DOOM (1993) — WebPrBoom WebAssembly</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #09090b;
+        color: #f4f4f5;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+      }
+      .shell {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+      }
+      canvas#canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        background: #000;
+        outline: none;
+      }
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        text-align: center;
+        background: rgba(9, 9, 11, 0.92);
+        z-index: 10;
+      }
+      .overlay[hidden] { display: none; }
+      .overlay-card {
+        max-width: 420px;
+        display: grid;
+        gap: 10px;
+      }
+      .overlay-card strong {
+        font-size: 16px;
+        letter-spacing: 0.04em;
+        color: #a6ef4e;
+      }
+      .overlay-card p {
+        font-size: 13px;
+        color: #d4d4d8;
+        line-height: 1.5;
+      }
+      .progress-track {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: #27272a;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .progress-bar {
+        width: 0%;
+        height: 100%;
+        background: #a6ef4e;
+        transition: width 120ms ease;
+      }
+      .touch-controls {
+        position: absolute;
+        inset: auto 0 0 0;
+        display: none;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+        pointer-events: none;
+        z-index: 8;
+      }
+      @media (hover: none) and (pointer: coarse), (max-width: 760px) {
+        .shell {
+          flex-direction: column;
+          justify-content: flex-start;
+        }
+        canvas#canvas {
+          height: auto;
+          max-height: 58%;
+        }
+        .touch-controls {
+          position: relative;
+          margin-top: auto;
+          display: flex;
+          width: 100%;
+          background: #09090b;
+          border-top: 1px solid #27272a;
+        }
+      }
+      .touch-pad, .touch-actions {
+        display: grid;
+        gap: 6px;
+        pointer-events: auto;
+      }
+      .touch-pad {
+        grid-template-columns: repeat(3, 44px);
+        grid-template-rows: repeat(3, 44px);
+      }
+      .touch-actions {
+        grid-template-columns: repeat(2, 56px);
+      }
+      .touch-btn {
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 10px;
+        background: rgba(24, 24, 27, 0.72);
+        color: #fafafa;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+        backdrop-filter: blur(4px);
+      }
+      .touch-btn:active, .touch-btn.is-down {
+        background: rgba(166, 239, 78, 0.35);
+        border-color: #a6ef4e;
+      }
+      .touch-btn.fire {
+        background: rgba(220, 38, 38, 0.65);
+        border-color: rgba(248, 113, 113, 0.8);
+      }
+      .touch-btn.empty {
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .touch-wide {
+        grid-column: span 2;
+        min-height: 36px;
+        font-size: 12px;
+      }
+      .error-text { color: #fca5a5 !important; }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <canvas id="canvas" tabindex="0" oncontextmenu="event.preventDefault()"></canvas>
+
+      <div class="overlay" id="overlay">
+        <div class="overlay-card">
+          <strong id="status-title">Booting DOOM (1993)…</strong>
+          <p id="status-text">Downloading WebPrBoom engine and shareware assets…</p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-controls" id="touch-controls" aria-label="Touch controls">
+        <div class="touch-pad">
+          <span class="touch-btn empty"></span>
+          <button class="touch-btn" type="button" data-key="ArrowUp" data-code="ArrowUp" data-kc="38" aria-label="Move forward">▲</button>
+          <span class="touch-btn empty"></span>
+          <button class="touch-btn" type="button" data-key="ArrowLeft" data-code="ArrowLeft" data-kc="37" aria-label="Turn left">◀</button>
+          <button class="touch-btn" type="button" data-key="ArrowDown" data-code="ArrowDown" data-kc="40" aria-label="Move backward">▼</button>
+          <button class="touch-btn" type="button" data-key="ArrowRight" data-code="ArrowRight" data-kc="39" aria-label="Turn right">▶</button>
+          <span class="touch-btn empty"></span>
+          <button class="touch-btn" type="button" data-key="Enter" data-code="Enter" data-kc="13" aria-label="Menu confirm">OK</button>
+          <span class="touch-btn empty"></span>
+        </div>
+        <div class="touch-actions">
+          <button class="touch-btn fire" type="button" data-key="Control" data-code="ControlLeft" data-kc="17" aria-label="Fire">FIRE</button>
+          <button class="touch-btn" type="button" data-key=" " data-code="Space" data-kc="32" aria-label="Use / Open">USE</button>
+          <button class="touch-btn touch-wide" type="button" data-key="Escape" data-code="Escape" data-kc="27" aria-label="Menu">MENU / ESC</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const canvas = document.getElementById("canvas");
+      const overlay = document.getElementById("overlay");
+      const statusTitle = document.getElementById("status-title");
+      const statusText = document.getElementById("status-text");
+      const progressBar = document.getElementById("progress-bar");
+
+      function showError(msg) {
+        overlay.hidden = false;
+        statusTitle.textContent = "Failed to launch DOOM";
+        statusTitle.classList.add("error-text");
+        statusText.textContent = msg;
+      }
+
+      // Click canvas to focus and request pointer lock on desktop
+      canvas.addEventListener("click", () => {
+        canvas.focus();
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && document.pointerLockElement !== canvas) {
+          try {
+            if (typeof canvas.requestPointerLock === "function") {
+              const p = canvas.requestPointerLock();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+            }
+          } catch (_) {}
+        }
+      });
+
+      // Prevent arrow/space scrolling inside iframe
+      window.addEventListener("keydown", (e) => {
+        if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // Emscripten Module config for pinned WebPrBoom doom1 build
+      window.Module = {
+        arguments: [],
+        preRun: [],
+        postRun: [() => {
+          overlay.hidden = true;
+          canvas.focus();
+          try {
+            window.parent.postMessage({ type: "doom-ready" }, window.location.origin);
+          } catch (_) {}
+        }],
+        print: (text) => {
+          if (typeof text === "string" && text.includes("I_Init")) {
+            overlay.hidden = true;
+            canvas.focus();
+          }
+        },
+        printErr: (text) => {
+          console.warn("[DOOM]", text);
+        },
+        canvas: (() => {
+          canvas.addEventListener("webglcontextlost", (e) => {
+            e.preventDefault();
+            showError("WebGL context lost. Close and re-open DOOM to restart.");
+          });
+          return canvas;
+        })(),
+        locateFile: (path) => "./" + path,
+        setStatus: (text) => {
+          if (!text) {
+            overlay.hidden = true;
+            canvas.focus();
+            return;
+          }
+          const m = text.match(/([^(]+)\((\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)\)/);
+          if (m) {
+            const loaded = parseFloat(m[2]);
+            const total = parseFloat(m[3]);
+            const pct = total > 0 ? Math.min(100, Math.round((loaded / total) * 100)) : 0;
+            statusText.textContent = `${m[1].trim()} (${pct}%)`;
+            progressBar.style.width = `${pct}%`;
+          } else {
+            statusText.textContent = text;
+          }
+        },
+        totalDependencies: 0,
+        monitorRunDependencies: function (left) {
+          this.totalDependencies = Math.max(this.totalDependencies, left);
+          if (left > 0) {
+            const done = this.totalDependencies - left;
+            const pct = Math.round((done / this.totalDependencies) * 100);
+            statusText.textContent = `Loading assets… ${pct}%`;
+            progressBar.style.width = `${pct}%`;
+          } else {
+            progressBar.style.width = "100%";
+            setTimeout(() => {
+              overlay.hidden = true;
+              canvas.focus();
+            }, 350);
+          }
+        },
+      };
+
+      window.addEventListener("error", (event) => {
+        if (event && event.message) {
+          showError(event.message);
+        }
+      });
+
+      // Touch controls dispatch synthetic keyboard events into the engine
+      function fireKey(type, btn) {
+        const key = btn.dataset.key;
+        const code = btn.dataset.code;
+        const keyCode = Number(btn.dataset.kc);
+        const evt = new KeyboardEvent(type, {
+          key,
+          code,
+          bubbles: true,
+          cancelable: true,
+        });
+        Object.defineProperty(evt, "keyCode", { get: () => keyCode });
+        Object.defineProperty(evt, "which", { get: () => keyCode });
+        canvas.dispatchEvent(evt);
+        document.dispatchEvent(evt);
+        window.dispatchEvent(evt);
+      }
+
+      document.querySelectorAll(".touch-btn[data-key]").forEach((btn) => {
+        const down = (e) => {
+          e.preventDefault();
+          btn.classList.add("is-down");
+          fireKey("keydown", btn);
+        };
+        const up = (e) => {
+          e.preventDefault();
+          btn.classList.remove("is-down");
+          fireKey("keyup", btn);
+        };
+        btn.addEventListener("pointerdown", down);
+        btn.addEventListener("pointerup", up);
+        btn.addEventListener("pointercancel", up);
+        btn.addEventListener("pointerleave", up);
+      });
+
+      // Load the self-hosted Emscripten glue script
+      const script = document.createElement("script");
+      script.src = "./doom1.js";
+      script.async = true;
+      script.onerror = () => showError("Could not load doom1.js from /play/doom/.");
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
