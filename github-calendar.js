@@ -3,8 +3,40 @@
   if (!container) return;
 
   const SNAPSHOT_URL = container.dataset.snapshot || "./assets/data/github-contributions.json";
+  const LIVE_URL = "https://github-contributions-api.jogruber.de/v4/Abhinav-0311?y=last";
   const PROFILE_URL = "https://github.com/Abhinav-0311";
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function normalizeLivePayload(payload) {
+    if (!payload || !Array.isArray(payload.contributions) || payload.contributions.length === 0) {
+      return null;
+    }
+    const weeks = [];
+    let currentWeek = [];
+    payload.contributions.forEach((entry) => {
+      const [y, m, d] = entry.date.split("-").map(Number);
+      const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      if (weekday === 0 && currentWeek.length > 0) {
+        weeks.push({ days: currentWeek });
+        currentWeek = [];
+      }
+      currentWeek.push({ date: entry.date, count: Number(entry.count || 0), weekday });
+    });
+    if (currentWeek.length > 0) weeks.push({ days: currentWeek });
+
+    const total = payload.total && typeof payload.total.lastYear === "number"
+      ? payload.total.lastYear
+      : payload.contributions.reduce((sum, item) => sum + Number(item.count || 0), 0);
+
+    return {
+      username: "Abhinav-0311",
+      profileUrl: PROFILE_URL,
+      updatedAt: new Date().toISOString().slice(0, 10),
+      sourceLabel: "Live from GitHub",
+      totalContributions: total,
+      weeks,
+    };
+  }
 
   function levelForCount(count) {
     if (count <= 0) return 0;
@@ -42,6 +74,7 @@
 
     const total = Number(data.totalContributions || 0);
     const updatedAt = data.updatedAt ? formatDate(data.updatedAt) : "Recently";
+    const metaLabel = data.sourceLabel || `Snapshot updated ${updatedAt}`;
 
     // Build month labels aligned to week columns
     const monthLabels = [];
@@ -116,7 +149,7 @@
     header.innerHTML = `
       <div>
         <strong>${total.toLocaleString()} contributions</strong> in the last year
-        <span class="contrib-updated">· Snapshot updated ${updatedAt}</span>
+        <span class="contrib-updated">· ${metaLabel}</span>
       </div>
       <a class="contrib-link" href="${data.profileUrl || PROFILE_URL}" target="_blank" rel="noreferrer">View on GitHub</a>
     `;
@@ -167,13 +200,40 @@
     container.appendChild(footer);
   }
 
+  let renderedLive = false;
+
+  // 1. Show committed snapshot immediately (updated daily via GitHub Actions).
   fetch(SNAPSHOT_URL, { cache: "no-cache" })
     .then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();
     })
-    .then(renderCalendar)
+    .then((snapshot) => {
+      if (!renderedLive) renderCalendar(snapshot);
+    })
     .catch(() => {
-      renderFallback("Unable to load the contribution snapshot right now.");
+      if (!renderedLive) renderFallback("Unable to load the contribution snapshot right now.");
+    });
+
+  // 2. Progressively upgrade to live GitHub contribution data (no token leaked).
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 6000) : null;
+  fetch(LIVE_URL, { cache: "no-store", signal: controller ? controller.signal : undefined })
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
+    .then((payload) => {
+      const normalized = normalizeLivePayload(payload);
+      if (normalized) {
+        renderedLive = true;
+        renderCalendar(normalized);
+      }
+    })
+    .catch(() => {
+      // Silently keep the daily auto-updated snapshot on timeout/network failure.
+    })
+    .finally(() => {
+      if (timer) clearTimeout(timer);
     });
 })();
